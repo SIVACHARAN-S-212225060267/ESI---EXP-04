@@ -1,151 +1,81 @@
 # ESI---EXP-04
 
-# OBSTACLE-DETECTION-SYSTEM-USING-ULTRASONIC-SENSOR
+# EXP 04 – IMPLEMENTATION OF LED BRIGHTNESS CONTROL USING PWM AND A POTENTIOMETER
 
-## Aim:
-To design and simulate a distance measurement system using an ultrasonic sensor HC-SR04 interfaced with an Arduino Uno board in Tinkercad.
+**Name:** SIVACHARAN S
+**Register Number:** 212225060267
 
-## Hardware / Software Tools required:
-1.        Arduino Uno R3
-2.        HC-SR04 Ultrasonic Distance Sensor
-3.        Jumper Wires
-4.        USB Cable (for simulation purpose in Tinkercad)
+## AIM
+To control the brightness of an LED using a potentiometer and Pulse Width Modulation (PWM) on an Arduino UNO board.
 
+## HARDWARE / SOFTWARE TOOLS REQUIRED
+- Arduino UNO board
+- USB cable
+- PC/laptop with Arduino IDE
+- Breadboard
+- LED
+- 220 Ω resistor
+- 10 kΩ potentiometer
+- Jumper wires
 
-## Theory:
+## CIRCUIT DIAGRAM
+<img width="767" height="511" alt="Circuit diagram" src="https://github.com/user-attachments/assets/f967fac9-4eee-42e4-8c71-0f8ea8bf3aea" />
 
-The ultrasonic distance sensor (HC-SR04) is a widely used electronic component for non-contact distance measurement. It operates on the principle of echo-ranging, where it emits an ultrasonic pulse and listens for its reflection from an object. The time taken for the echo to return is directly proportional to the distance of the object from the sensor. This sensor has two main pins—Trigger and Echo. The Trigger pin is used to send a short pulse (usually 10 microseconds), and the Echo pin receives the reflected signal. The Arduino microcontroller calculates the time interval between sending and receiving the ultrasonic pulse and converts it into distance using a specific formula. 
-The speed of sound in air is approximately 343 meters per second (or 0.034 cm per microsecond). Since the sound travels to the object and back, the measured time is divided by 2. The formula used is: distance = (duration × 0.034) / 2. The sensor is highly suitable for robotics, object detection, and security systems where accurate distance measurement is crucial. The Arduino Uno serves as the brain of this project and controls the sensor, processes the pulse duration, and outputs the result via the serial monitor. 
-Tinkercad provides a simulation environment where this circuit can be virtually built, connected, and tested. Through this setup, users can analyze how the sensor interacts with different distances, and visualize its output in real-time without requiring physical components. This setup not only helps in understanding sensor interfacing but also enhances coding skills through implementation in the Arduino IDE. It is an ideal beginner project for learning microcontroller and sensor interfacing.
+## PROCEDURE
+### Step 1: Assemble the circuit
+1. Place the Arduino UNO, breadboard, LED, resistor and potentiometer on the bench.
+2. Connect Arduino **5V** to the breadboard's positive rail and **GND** to the ground rail.
 
+### Step 2: Connect the potentiometer
+1. One outer terminal → **5V**
+2. Other outer terminal → **GND**
+3. Middle terminal (wiper) → **A0**
 
+### Step 3: Connect the LED
+1. LED anode → **digital pin 9 (PWM)** through a **220 Ω** resistor
+2. LED cathode → **GND**
 
-## Circuit Diagram:
+### Step 4: Set up the Arduino IDE
+1. Connect the Arduino to the computer with the USB cable.
+2. Select **Tools → Board → Arduino UNO** and the correct **COM port**.
 
-## Procedure: //Modify the procedure based on your circuit
+### Step 5: Upload the program
+1. Type the program in a new sketch.
+2. Click **Verify**, then **Upload**.
 
-Step 1: Set Up the Tinkercad Environment
-1.        Log in to Tinkercad: Open Tinkercad in your web browser and log into your account.
-2.        Create a New Circuit: In the Tinkercad dashboard, click on “Circuits”, then select “Create New Circuit” to open a new workspace.
-Step 2: Add Components to the Circuit
-3.        Arduino Uno: Drag and drop an Arduino Uno R3 board from the components panel onto the workspace.
-4.        Ultrasonic Sensor: Search for the HC-SR04 Ultrasonic Distance Sensor and place it on the workspace.
-5.        Wires: Use jumper wires to make electrical connections between components.
-Step 3: Connect the Ultrasonic Sensor to the Arduino
-6.        Ultrasonic Sensor Pins:
-o        VCC Pin: Connect to 5V pin on the Arduino.
-o        GND Pin: Connect to GND on the Arduino.
-o        Trig Pin: Connect to Digital Pin 3 on the Arduino.
-o        Echo Pin: Connect to Digital Pin 2 on the Arduino.
+### Step 6: Run and observe
+1. Turn the potentiometer knob slowly.
+2. Observe the LED brightness changing smoothly from dim to bright.
 
+## PROGRAM
+```cpp
+int led = 9;      // PWM pin
+int pot = A0;
+int value;
+int brightness;
 
-7.        Wire Connections:
-o        Use the color-coded jumper wires (e.g., red for VCC, black for GND, green for Trig, and blue for Echo) to make it easier to identify connections.
-Step 4: Write the Arduino Code
-8.        Open Code Editor: Click on the “Code” button at the top right and switch to “Text” mode to write the code in C/C++.
-Step 5: Simulate the Circuit
-10.        Start Simulation: Click the green “Start Simulation” button at the top of the workspace to run the circuit and code.
-11.        Monitor Output: Click the “Serial Monitor” at the bottom to view the live distance values being measured by the sensor in centimeters.
-Step 6: Test and Validate
-12.        Change Object Distance: Move the virtual object in front of the ultrasonic sensor and observe changes in distance readings in the serial monitor.
-13.        Check Accuracy: Ensure the distance measurements vary correctly based on the object’s position.
-Step 7: Save Your Work
-14.        Stop Simulation: Click the “Stop Simulation” button to end the test.
-15.        Save Circuit: Click “Save” to store your design and code for future use or presentation.
-
-
-## Code:
-```
-#include "ArduinoGraphics.h"
-#include "Arduino_LED_Matrix.h"
-
-ArduinoLEDMatrix matrix;
-
-#define TRIG_PIN 9
-#define ECHO_PIN 10
-
-// 3x5 font for digits
-const byte digits[10][5] = {
-  {0b111,0b101,0b101,0b101,0b111}, //0
-  {0b010,0b110,0b010,0b010,0b111}, //1
-  {0b111,0b001,0b111,0b100,0b111}, //2
-  {0b111,0b001,0b111,0b001,0b111}, //3
-  {0b101,0b101,0b111,0b001,0b001}, //4
-  {0b111,0b100,0b111,0b001,0b111}, //5
-  {0b111,0b100,0b111,0b101,0b111}, //6
-  {0b111,0b001,0b010,0b100,0b100}, //7
-  {0b111,0b101,0b111,0b101,0b111}, //8
-  {0b111,0b101,0b111,0b001,0b111}  //9
-};
-
-void drawDigit(int digit, int x, int y)
+void setup()
 {
-  for (int row = 0; row < 5; row++)
-  {
-    for (int col = 0; col < 3; col++)
-    {
-      if (digits[digit][row] & (1 << (2 - col)))
-        matrix.point(x + col, y + row);
-    }
-  }
+  pinMode(led, OUTPUT);
 }
 
-void setup() {
-  Serial.begin(9600);
+void loop()
+{
+  value = analogRead(pot);                    // 0 to 1023
+  brightness = map(value, 0, 1023, 0, 255);   // scale to 0 to 255
 
-  pinMode(TRIG_PIN, OUTPUT);
-  pinMode(ECHO_PIN, INPUT);
+  analogWrite(led, brightness);               // set LED brightness
 
-  matrix.begin();
-}
-
-void loop() {
-
-  digitalWrite(TRIG_PIN, LOW);
-  delayMicroseconds(2);
-
-  digitalWrite(TRIG_PIN, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(TRIG_PIN, LOW);
-
-  long duration = pulseIn(ECHO_PIN, HIGH);
-  float distance = duration * 0.0343 / 2.0;
-
-  int d = (int)(distance + 0.5);
-
-  if (d > 99) d = 99;
-  if (d < 0) d = 0;
-
-  Serial.print("Distance: ");
-  Serial.print(d);
-  Serial.println(" cm");
-
-  int tens = d / 10;
-  int ones = d % 10;
-
-  matrix.beginDraw();
-  matrix.clear();
-  matrix.stroke(0xFFFFFFFF);
-
-  // Left digit
-  drawDigit(tens, 1, 1);
-
-  // Right digit
-  drawDigit(ones, 7, 1);
-
-  matrix.endDraw();
-
-  delay(100);
+  delay(10);
 }
 ```
 
-## Output:
+## OUTPUT
+<img width="868" height="1156" alt="Output 1" src="https://github.com/user-attachments/assets/6fddc8cd-cd65-4d79-9cc7-f6520febda6c" />
 
-<img width="849" height="578" alt="photo_2026-08-04_14-26-19" src="https://github.com/user-attachments/assets/3545ba33-7756-4bfe-a672-908af04a3542" />
+<img width="868" height="1156" alt="Output 2" src="https://github.com/user-attachments/assets/cee22250-c5b6-4da4-8fcd-d9d969089748" />
 
+<img width="868" height="1156" alt="Output 3" src="https://github.com/user-attachments/assets/40c7138a-f99a-4d08-b3fd-53ad636d8b1c" />
 
-## Result
-
-
-Result:
-The simulation successfully measured the distance between the ultrasonic sensor  HC-SR04 and the object. The real-time distance values were accurately displayed on the serial monitor in centimeters.
+## RESULT
+The LED brightness was controlled using a potentiometer by varying the PWM duty cycle generated by the Arduino UNO. The brightness changed smoothly with the knob position, demonstrating the working of PWM.
